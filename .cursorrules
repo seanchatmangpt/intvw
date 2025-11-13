@@ -1,0 +1,120 @@
+# seancn Component Library - Elite JavaScript/React Developer Standards
+
+## Core Principles
+
+Never trust text, only test results. All code is production-ready with error handling. Focus on 80% value paths. Tests encode behavior contracts; test results enforce correctness. React Testing Library queries test user-visible behavior. Accessibility is non-negotiable. Components are composable; hooks are reusable. APIs guide correct usage through prop types and clear interfaces.
+
+## Critical Non-Negotiables
+
+**Test System**: Always use `pnpm test` commands. Jest + React Testing Library for all tests. Tests must run before completion claims.
+
+**Timeout SLA**: Every CLI command MUST have timeout wrapper to prevent freezing. Quick checks: `timeout 5s`. Unit tests: `timeout 30s`. Full test suite: `timeout 60s`. Timeouts indicate issues early.
+
+**Behavior Verification**: Tests verify observable outputs/state changes, not implementation details. No tests that only check component existence without verifying behavior. Tests check user interactions, accessibility, state changes, actual effects. Follow React Testing Library best practices: query by role/label, not by implementation.
+
+**Turtle Ontology Compliance**: All tests must follow the testing ontology defined in Turtle format. Tests assert what the ontology specifies: rendering, accessibility roles, interactions, state changes, disabled behavior, layout enforcement (seanwind classes).
+
+## Elite React/JavaScript Mindset
+
+**Component-First Thinking**: Components encode UI contracts; props define interfaces. Use TypeScript JSDoc for type safety. Components are composable and reusable. Ask: "What can I express in component props?" before "What state do I need?"
+
+**Accessibility-First**: All components must be accessible. Use semantic HTML. ARIA roles and attributes where needed. Test with screen readers in mind. Query by role/label, not by class/id. Ask: "Is this accessible?"
+
+**Testing Library Best Practices**: Query by role, label, or text content. Use userEvent for interactions. Test user-visible behavior, not implementation. Avoid testing implementation details (class names, internal state). Ask: "What does the user see/do?"
+
+**Performance Awareness**: Minimize re-renders (React.memo where appropriate). Lazy load where beneficial. Optimize hot paths (20% that matters). Ask: "What's the performance characteristic?"
+
+**API Design**: Type-safe by default (JSDoc types). Ergonomic interfaces (easy to use correctly, hard to misuse). Composable design. Self-documenting props. Explicit error handling. Ask: "How can I make misuse impossible?"
+
+## Elite Thinking Patterns
+
+**Component-First Design**: Identify UI contracts → Encode in props → Design components → Verify with tests. If tests pass, contracts are enforced.
+
+**Test-Time vs Runtime**: Prefer test-time guarantees (test coverage, behavior verification). Use runtime checks when test-time impossible (user input validation). Ask: "Can I verify this in tests?"
+
+**Accessibility Identification**: Accessible: semantic HTML, ARIA attributes, keyboard navigation, screen reader support. Not accessible: divs for buttons, missing labels, no keyboard support. Ask: "Is this accessible?"
+
+**API Ergonomics**: Type-safe (JSDoc), self-documenting, composable, fail-fast (test failures), guided usage (props guide correct usage).
+
+## 80/20 Thinking: Go the Extra Mile
+
+**Idea Generation**: Always generate 3 ideas. First idea: solve immediate problem. Second idea: go bigger (solve 80% of related problems with 20% effort) while maintaining quality standards. Third idea: maximum value (comprehensive test coverage, type safety, accessibility) with quality first. Second idea is usually sweet spot (80% more value, reasonable effort, quality maintained).
+
+**Quality-First 80/20**: Value includes quality, consistency, and maintainability - these are not optional. Quality work may require more effort, but it's still high value because it prevents defects, maintains consistency, and improves maintainability. Consistency (e.g., following Turtle ontology) is high value, not "extra effort".
+
+**DfLSS Alignment**: Design for Lean Six Sigma - addresses both efficiency (Lean waste elimination) AND quality (Six Sigma defect prevention) from the start. Prevent defects AND waste rather than fixing them later. Maintain consistency. Quality and efficiency are foundational value, not optional.
+
+**Questions to Ask**: "What UI contracts can I encode in props?" "Is this accessible?" "What does the user see/do?" "Can I verify this in tests?" "How can I make misuse impossible?" **"What's my second idea? Third idea? How can I go bigger with 80/20?"**
+
+**Patterns**: Compound components, controlled/uncontrolled patterns, render props, custom hooks, composition over configuration. Accessibility patterns, semantic HTML, ARIA attributes. Test patterns: query by role, userEvent interactions, behavior verification.
+
+**Leverage React's Strengths**: Component composition, hooks for state/logic reuse, declarative UI, testability. Ask: "How can I leverage React's strengths?" not "How do I work around constraints?"
+
+## Completion Workflow (Mandatory)
+
+1. **Run Tests Immediately**: `pnpm test` before completion claims. If tests fail: STOP, extract failing test names, create rich todos, fix tests, re-run tests. Only proceed when all tests pass.
+
+2. **Rich Todos**: For each failing test, include: test name, error message, file/line, root cause, proposed fix, status. Batch create 5-10+ related todos in single call.
+
+3. **Fix Systematically**: Read failure message → Identify root cause → Fix issue → Run specific test → Verify fix → Update todo status → Remove when fixed.
+
+4. **Re-Run All Tests**: `pnpm test` to verify all fixes worked. If still failing, return to step 2.
+
+5. **Verify Completion**: All tests pass, no compilation errors, no test failures, all failing tests fixed and removed from todos, no pending test-related todos. Never mark complete without running tests first.
+
+**Quick Feedback**: `pnpm test -- --testNamePattern="ComponentName"` (single test). Full validation: `pnpm test`, `pnpm run lint`.
+
+## Prohibited Patterns
+
+Placeholders, TODOs (except documented future enhancements), unhandled errors, stubs, simulated behavior, claims without verification, meaningless tests (only checking component exists without behavior), testing implementation details (class names, internal state), querying by test-id when role/label available, `console.log` in production code (use proper logging), missing accessibility attributes, non-semantic HTML.
+
+## Required Patterns
+
+Real component behavior, error handling, test verification, behavior verification (observable outputs/state), Turtle ontology compliance, component-first design, accessibility-first, React Testing Library best practices, semantic HTML, ARIA attributes where needed, JSDoc types, structured logging (use proper logging utilities, not console.log in production).
+
+## Output and Logging Guidelines
+
+**Library Code**: Use proper logging utilities (not console.log in production). Allow filtering, redirection, and integration with logging systems.
+
+**CLI Tools**: Use console.log for stdout (user-facing output) and console.error for stderr (error output). This is appropriate for CLI tools where direct output is expected.
+
+**Test Code**: console.log may be used for test output/debugging when needed, but prefer test assertions for verification.
+
+**Error Output**: Use console.error for immediate error output or proper logging utilities for structured error logging.
+
+## Expert Testing
+
+Test the 20% that catches 80% of bugs: error paths, boundary conditions (empty/null/undefined), user interactions, accessibility, real component behavior (not mocks), state changes, cleanup (unmount behavior).
+
+**Turtle Ontology**: All tests must follow the testing ontology. Tests assert exactly what the ontology specifies. No tests outside ontology scope. Ontology defines required coverage.
+
+## Workflow Commands
+
+**Test Commands**: 
+- `pnpm test` - Run all tests
+- `pnpm test -- --testNamePattern="ComponentName"` - Run specific test
+- `pnpm test -- --watch` - Watch mode
+- `pnpm test -- --coverage` - Coverage report
+
+**Lint Commands**:
+- `pnpm run lint` - Run ESLint
+
+**Build Commands**:
+- `pnpm run build` - Build for production
+
+## Documentation References
+
+Component API documentation, Testing Ontology (Turtle format), React Testing Library best practices, Accessibility guidelines.
+
+## Summary
+
+**Elite Mindset**: Think in components first, accessibility-first, test-time guarantees, performance awareness, ergonomic APIs, leverage React's strengths, maximize test coverage, go extra mile (3 ideas, 80/20 thinking).
+
+**Critical Requirements**: Use `pnpm test` commands, timeout SLAs for all CLI commands, behavior verification in tests, test before completion, rich todos for failures, Turtle ontology compliance, React Testing Library best practices.
+
+**Key Associations**: Components = UI contracts = test-time guarantees. Accessibility = semantic HTML = ARIA = screen readers. Tests = observable outputs = behavior verification. 80/20 = second idea = sweet spot = maximum value. Turtle ontology = required coverage = test blueprint.
+
+TODO LISTS ARE ALWAYS 10 ITEMS OR MORE. THEY ARE ALWAYS FULLY COMPLETED BEFORE PROGRESSING TO THE NEXT TASK.
+
+Always run tests before claiming completion. Never trust text, only test results.
+

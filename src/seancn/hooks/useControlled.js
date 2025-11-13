@@ -1,10 +1,13 @@
 import { useState } from "react";
 
 /**
- * Simple two-way binding for string values (inputs / selects).
- *
- * @param {string} initial
- * @returns {{ value: string, setValue: (value: string) => void, onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void }}
+ * @module useControlled
+ * @description Two-way binding for form inputs/selects. Returns {value, setValue, onChange}.
+ * @param {string} initial - Initial value
+ * @returns {{ value: string, setValue: (value: string) => void, onChange: (event: React.ChangeEvent) => void }}
+ * @example
+ * const { value, onChange } = useControlled('');
+ * <input value={value} onChange={onChange} />
  */
 export function useControlled(initial) {
   const [value, setValue] = useState(initial);
@@ -18,4 +21,3 @@ export function useControlled(initial) {
 
   return { value, setValue, onChange };
 }
-

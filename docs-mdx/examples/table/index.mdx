@@ -1,0 +1,74 @@
+# Table Patterns
+
+Patterns combining table primitives with search, filtering, pagination, row selection, and per-row actions.
+
+## Available Patterns
+
+- [TableWithPagination](/examples/table/table-with-pagination) - Table with pagination controls
+- [FilterableTable](/examples/table/filterable-table) - Table with search and filtering
+- [SelectableTable](/examples/table/selectable-table) - Table with row selection checkboxes
+- [TableWithActions](/examples/table/table-with-actions) - Table with action buttons per row
+- [Full Table Reference](/examples/table/full/full-table) - Complete reference with all features
+
+## Common Patterns
+
+### Pagination
+
+Use `useTabs` hook for pagination state:
+
+```jsx
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../../src/seancn/components';
+import { useTabs } from '../../src/seancn/hooks/useTabs';
+
+function PaginatedTable({ data, pageSize = 10 }) {
+  const tabs = useTabs(0, Math.ceil(data.length / pageSize));
+  const pageData = data.slice(tabs.current * pageSize, (tabs.current + 1) * pageSize);
+  
+  return (
+    <>
+      <Table>
+        {/* Table content */}
+      </Table>
+      <div>
+        <button onClick={tabs.previous} disabled={tabs.current === 0}>Previous</button>
+        <span>Page {tabs.current + 1}</span>
+        <button onClick={tabs.next} disabled={tabs.current === tabs.total - 1}>Next</button>
+      </div>
+    </>
+  );
+}
+```
+
+### Filtering
+
+Combine search with table data:
+
+```jsx
+import { Input } from '../../src/seancn/components';
+import { useControlled } from '../../src/seancn/hooks/useControlled';
+
+function FilterableTable({ data }) {
+  const search = useControlled('');
+  const filtered = data.filter(item => 
+    item.name.toLowerCase().includes(search.value.toLowerCase())
+  );
+  
+  return (
+    <>
+      <Input value={search.value} onChange={search.onChange} placeholder="Filter..." />
+      <Table>
+        {/* Render filtered data */}
+      </Table>
+    </>
+  );
+}
+```
+
+## Best Practices
+
+1. **Virtual scrolling** - For large datasets
+2. **Sorting** - Add column sorting
+3. **Loading states** - Show loading during data fetch
+4. **Empty states** - Handle no data gracefully
+5. **Accessibility** - Proper table semantics and keyboard navigation
+

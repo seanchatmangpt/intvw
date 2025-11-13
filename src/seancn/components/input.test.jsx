@@ -15,12 +15,14 @@ describe('Input', () => {
     it('calls onChange and updates value when typing', async () => {
       const handleChange = jest.fn();
       const user = userEvent.setup();
-      render(<Input value="" onChange={handleChange} />);
+      const { rerender } = render(<Input value="" onChange={handleChange} />);
       
       const input = screen.getByRole('textbox');
       await user.type(input, 'abc');
       
       expect(handleChange).toHaveBeenCalled();
+      
+      rerender(<Input value="abc" onChange={handleChange} />);
       expect(input).toHaveValue('abc');
     });
   });

@@ -1,30 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 /**
+ * @module useFetch
+ * @description Fetches JSON data with loading/error states. Auto-cancels on unmount/url change.
  * @template T
- * @typedef {Object} UseFetchResult
- * @property {T | null} data
- * @property {boolean} loading
- * @property {Error | null} error
- */
-
-/**
- * Basic fetch hook.
- *
- * @template T
- * @param {string | null} url
- * @param {any[]} [deps=[]]
- * @returns {UseFetchResult<T>}
+ * @param {string | null} url - URL to fetch (null skips fetch)
+ * @param {any[]} [deps=[]] - Dependencies that trigger refetch
+ * @returns {{ data: T | null, loading: boolean, error: Error | null }}
+ * @example
+ * const { data, loading, error } = useFetch('/api/users');
+ * if (loading) return <Spinner />;
+ * if (error) return <Error />;
+ * return <div>{data?.name}</div>;
  */
 export function useFetch(url, deps = []) {
   const [data, setData] = useState(/** @type {T | null} */ (null));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(/** @type {Error | null} */ (null));
+  const cancelledRef = useRef(false);
 
   useEffect(() => {
     if (!url) return;
 
-    let cancelled = false;
+    cancelledRef.current = false;
 
     async function run() {
       setLoading(true);
@@ -39,15 +37,15 @@ export function useFetch(url, deps = []) {
         /** @type {T} */
         const json = await res.json();
 
-        if (!cancelled) {
+        if (!cancelledRef.current) {
           setData(json);
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!cancelledRef.current) {
           setError(/** @type {Error} */ (err));
         }
       } finally {
-        if (!cancelled) {
+        if (!cancelledRef.current) {
           setLoading(false);
         }
       }
@@ -56,7 +54,7 @@ export function useFetch(url, deps = []) {
     run();
 
     return () => {
-      cancelled = true;
+      cancelledRef.current = true;
     };
   }, [url, ...deps]);
 

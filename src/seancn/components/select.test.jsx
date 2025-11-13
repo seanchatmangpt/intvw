@@ -21,12 +21,14 @@ describe('Select', () => {
     it('calls onChange and updates value when option is selected', async () => {
       const handleChange = jest.fn();
       const user = userEvent.setup();
-      render(<Select options={options} value="opt1" onChange={handleChange} />);
+      const { rerender } = render(<Select options={options} value="opt1" onChange={handleChange} />);
       
       const select = screen.getByRole('combobox');
       await user.selectOptions(select, 'opt2');
       
       expect(handleChange).toHaveBeenCalled();
+      
+      rerender(<Select options={options} value="opt2" onChange={handleChange} />);
       expect(select).toHaveValue('opt2');
     });
   });

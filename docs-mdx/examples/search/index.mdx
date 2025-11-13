@@ -1,0 +1,68 @@
+# Search Patterns
+
+Search-related UI compositions: inputs, selects, filters, and debounced behavior. Built from atoms and hooks.
+
+## Available Patterns
+
+- [SearchBar](/examples/search/search-bar) - Basic search input with debouncing
+- [SearchWithSelect](/examples/search/search-with-select) - Search with category dropdown
+- [SearchWithFilters](/examples/search/search-with-filters) - Search with multiple filter options
+- [SearchWithRadios](/examples/search/search-with-radios) - Search with radio button filters
+- [SearchToolbar](/examples/search/search-toolbar) - Complete search toolbar composition
+- [Full Search Reference](/examples/search/full/full-search) - Complete reference containing all search primitives
+
+## Common Patterns
+
+### Debounced Search
+
+Most search patterns use debouncing to avoid excessive API calls:
+
+```jsx
+import { Input } from '../../src/seancn/components';
+import { useControlled } from '../../src/seancn/hooks/useControlled';
+import { useDebounce } from '../../src/seancn/hooks/useDebounce';
+
+function DebouncedSearch() {
+  const input = useControlled('');
+  const debounced = useDebounce(input.value, 300);
+  
+  // Use debounced value for API calls
+  useEffect(() => {
+    if (debounced) {
+      // Perform search
+    }
+  }, [debounced]);
+  
+  return <Input value={input.value} onChange={input.onChange} />;
+}
+```
+
+### Search with Filters
+
+Combine search input with filter controls:
+
+```jsx
+import { Input, Select, Button } from '../../src/seancn/components';
+
+function SearchWithFilters() {
+  return (
+    <div className="flex gap-2">
+      <Input placeholder="Search..." />
+      <Select>
+        <option value="">All Categories</option>
+        <option value="1">Category 1</option>
+      </Select>
+      <Button>Search</Button>
+    </div>
+  );
+}
+```
+
+## Best Practices
+
+1. **Debounce search input** - Avoid excessive API calls
+2. **Clear search state** - Reset when filters change
+3. **Loading states** - Show loading during search
+4. **Empty states** - Handle no results gracefully
+5. **Accessibility** - Proper labels and keyboard navigation
+

@@ -1,0 +1,59 @@
+# Getting Started
+
+How to install seancn components, import them inside a project, use seanwind utility classes, and basic conventions for composition.
+
+## Installation
+
+seancn components are part of this project. Import them directly from the source:
+
+```jsx
+import { Button, Input } from './seancn/components';
+```
+
+## Basic Usage
+
+import { Button, Input } from '../../src/seancn/components/index.js';
+
+### Button Component
+
+<Button onClick={() => alert('Hello!')}>Click Me</Button>
+
+### Input Component
+
+<Input placeholder="Type something..." />
+
+## Seanwind Utility Classes
+
+seancn uses utility classes for styling. Common patterns:
+
+- `px-3 py-2` - Padding
+- `rounded` - Border radius
+- `bg-blue-600` - Background color
+- `text-white` - Text color
+- `hover:bg-blue-700` - Hover state
+- `disabled:opacity-50` - Disabled state
+
+## Composition Patterns
+
+Components are designed to be composed:
+
+```jsx
+import { Button, Input, Label } from './seancn/components';
+
+function SearchForm() {
+  return (
+    <div>
+      <Label htmlFor="search">Search</Label>
+      <Input id="search" placeholder="Search..." />
+      <Button>Search</Button>
+    </div>
+  );
+}
+```
+
+## Next Steps
+
+- Browse [Component Documentation](/components/atoms)
+- Explore [Example Patterns](/examples)
+- Review [Hooks Guide](/docs/usage/hooks-guide)
+

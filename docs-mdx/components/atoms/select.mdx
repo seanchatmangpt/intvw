@@ -1,0 +1,75 @@
+# Select
+
+Select component with options, value binding, and behavior guidelines.
+
+## Basic Usage
+
+import { Select } from '../../../src/seancn/components/index.js';
+
+<Select>
+  <option value="">Choose an option</option>
+  <option value="1">Option 1</option>
+  <option value="2">Option 2</option>
+  <option value="3">Option 3</option>
+</Select>
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | - | Selected value |
+| `onChange` | `(event: ChangeEvent) => void` | - | Change handler |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `children` | `React.ReactNode` | - | Option elements |
+
+## Controlled Select
+
+```jsx
+import { Select } from '../../src/seancn/components';
+import { useControlled } from '../../src/seancn/hooks/useControlled';
+
+function ControlledSelect() {
+  const select = useControlled('');
+  return (
+    <Select value={select.value} onChange={select.onChange}>
+      <option value="">Choose...</option>
+      <option value="1">Option 1</option>
+      <option value="2">Option 2</option>
+    </Select>
+  );
+}
+```
+
+## Composition
+
+Selects work well in search and filter patterns:
+
+```jsx
+import { Select, Input, Button } from '../../src/seancn/components';
+
+function SearchWithSelect() {
+  return (
+    <div className="flex gap-2">
+      <Input placeholder="Search..." />
+      <Select>
+        <option value="">All Categories</option>
+        <option value="1">Category 1</option>
+      </Select>
+      <Button>Search</Button>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Uses semantic `<select>` element
+- Keyboard navigation supported
+- Properly associated with labels
+- Disabled state handled
+
+## Related Examples
+
+- [SearchWithSelect](/examples/search/search-with-select)
+- [SelectGroup](/examples/form/select-group)
+

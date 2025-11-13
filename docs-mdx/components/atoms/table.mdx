@@ -1,0 +1,97 @@
+# Table
+
+Table primitive components and how to assemble structured tabular layouts.
+
+## Basic Usage
+
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../../../src/seancn/components/index.js';
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Name</TableHead>
+      <TableHead>Email</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>John Doe</TableCell>
+      <TableCell>john@example.com</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>Jane Smith</TableCell>
+      <TableCell>jane@example.com</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+
+## Components
+
+### Table
+Main table container.
+
+### TableHeader
+Header section containing column headers.
+
+### TableBody
+Body section containing data rows.
+
+### TableRow
+Row container for header or body cells.
+
+### TableHead
+Header cell component.
+
+### TableCell
+Data cell component.
+
+## Compound Pattern
+
+Tables use a compound component pattern:
+
+```jsx
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '../../src/seancn/components';
+
+function DataTable({ data }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>ID</TableHead>
+          <TableHead>Name</TableHead>
+          <TableHead>Status</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {data.map((item) => (
+          <TableRow key={item.id}>
+            <TableCell>{item.id}</TableCell>
+            <TableCell>{item.name}</TableCell>
+            <TableCell>{item.status}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Accessibility
+
+- Uses semantic table elements
+- Proper header associations
+- Keyboard navigation supported
+- ARIA attributes included
+
+## Related Examples
+
+- [TableWithPagination](/examples/table/table-with-pagination)
+- [SelectableTable](/examples/table/selectable-table)
+

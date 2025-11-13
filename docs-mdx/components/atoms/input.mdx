@@ -1,0 +1,69 @@
+# Input
+
+Input component overview. Controlled vs uncontrolled patterns, best practices, and integration with hooks like useDebounce.
+
+## Basic Usage
+
+import { Input } from '../../../src/seancn/components/index.js';
+
+<Input placeholder="Enter text..." />
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | - | Controlled value |
+| `onChange` | `(event: ChangeEvent) => void` | - | Change handler |
+| `placeholder` | `string` | - | Placeholder text |
+| `disabled` | `boolean` | `false` | Disabled state |
+
+## Controlled vs Uncontrolled
+
+### Controlled Input
+
+```jsx
+import { Input } from '../../src/seancn/components';
+import { useControlled } from '../../src/seancn/hooks/useControlled';
+
+function ControlledInput() {
+  const input = useControlled('');
+  return (
+    <Input
+      value={input.value}
+      onChange={input.onChange}
+      placeholder="Controlled input"
+    />
+  );
+}
+```
+
+### Uncontrolled Input
+
+```jsx
+import { Input } from '../../src/seancn/components';
+
+function UncontrolledInput() {
+  return <Input placeholder="Uncontrolled input" />;
+}
+```
+
+## With Debouncing
+
+See [DebouncedInput Example](/examples/control/debounced-input) for integration with `useDebounce` hook.
+
+## With Throttling
+
+See [ThrottledInput Example](/examples/control/throttled-input) for integration with `useThrottle` hook.
+
+## Accessibility
+
+- Properly labeled with associated `<label>` elements
+- Keyboard navigation supported
+- Disabled state handled
+- ARIA attributes included
+
+## Related Examples
+
+- [DebouncedInput](/examples/control/debounced-input)
+- [ThrottledInput](/examples/control/throttled-input)
+

@@ -1,0 +1,69 @@
+# Radio
+
+Radio selection patterns and grouping behavior.
+
+## Basic Usage
+
+import { Radio } from '../../../src/seancn/components/index.js';
+
+<div>
+  <Radio name="choice" value="1">Option 1</Radio>
+  <Radio name="choice" value="2">Option 2</Radio>
+  <Radio name="choice" value="3">Option 3</Radio>
+</div>
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `name` | `string` | - | Group name (required) |
+| `value` | `string` | - | Radio value |
+| `checked` | `boolean` | - | Checked state |
+| `onChange` | `(event: ChangeEvent) => void` | - | Change handler |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `children` | `React.ReactNode` | - | Label content |
+
+## Radio Groups
+
+Radio buttons must share the same `name` to form a group:
+
+```jsx
+import { Radio } from '../../src/seancn/components';
+import { useControlled } from '../../src/seancn/hooks/useControlled';
+
+function RadioGroup() {
+  const selected = useControlled('');
+  return (
+    <div>
+      <Radio
+        name="choice"
+        value="1"
+        checked={selected.value === '1'}
+        onChange={(e) => selected.setValue(e.target.value)}
+      >
+        Option 1
+      </Radio>
+      <Radio
+        name="choice"
+        value="2"
+        checked={selected.value === '2'}
+        onChange={(e) => selected.setValue(e.target.value)}
+      >
+        Option 2
+      </Radio>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Properly grouped with `name` attribute
+- Keyboard navigation supported
+- ARIA attributes included
+- Disabled state handled
+
+## Related Examples
+
+- [SearchWithRadios](/examples/search/search-with-radios) - Radio buttons in search filters
+

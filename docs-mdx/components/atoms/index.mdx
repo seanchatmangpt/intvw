@@ -1,0 +1,51 @@
+# Atoms
+
+Atomic reusable primitives. Each atom has focused behavior, minimal styling, and composes into more complex UI patterns.
+
+## Available Atoms
+
+### Form Components
+
+- [Input](/components/atoms/input) - Text input with controlled/uncontrolled patterns
+- [Select](/components/atoms/select) - Dropdown select with options
+- [Checkbox](/components/atoms/checkbox) - Checkbox input
+- [Radio](/components/atoms/radio) - Radio button selection
+- [Label](/components/atoms/label) - Form label component
+
+### Action Components
+
+- [Button](/components/atoms/button) - Basic button with onClick handler
+
+### Layout Components
+
+- [HorizontalContainer](/components/atoms/horizontal-container) - Horizontal flex container
+- [VerticalContainer](/components/atoms/vertical-container) - Vertical flex container
+
+### Table Components
+
+- [Table](/components/atoms/table) - Table primitives (Table, TableHeader, TableBody, TableRow, TableHead, TableCell)
+
+## Design Principles
+
+1. **Single Responsibility**: Each atom does one thing well
+2. **Composable**: Atoms combine to form molecules and organisms
+3. **Accessible**: All atoms follow accessibility best practices
+4. **Unstyled by Default**: Minimal styling, uses utility classes
+5. **Tested**: Comprehensive test coverage for all atoms
+
+## Usage Pattern
+
+```jsx
+import { Button, Input, Label } from '../../src/seancn/components';
+
+function Form() {
+  return (
+    <div>
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" type="email" />
+      <Button type="submit">Submit</Button>
+    </div>
+  );
+}
+```
+

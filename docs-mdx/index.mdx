@@ -1,0 +1,51 @@
+# seancn UI Documentation
+
+Overview of the seancn design system, philosophy, component categories, examples, and how to browse documentation.
+
+## Design Philosophy
+
+seancn is a component library built for technical interviews and rapid UI development. It emphasizes:
+
+- **Atomic Design**: Components are composable primitives
+- **Accessibility First**: All components are accessible by default
+- **Minimal Styling**: Uses utility classes (seanwind) for flexibility
+- **Test-Driven**: All components have comprehensive test coverage
+
+## Component Categories
+
+### Atoms
+
+Atomic reusable primitives. Each atom has focused behavior, minimal styling, and composes into more complex UI patterns.
+
+- [Button](/components/atoms/button) - Basic button component
+- [Input](/components/atoms/input) - Text input component
+- [Select](/components/atoms/select) - Dropdown select component
+- [Checkbox](/components/atoms/checkbox) - Checkbox input
+- [Radio](/components/atoms/radio) - Radio button input
+- [Label](/components/atoms/label) - Form label
+- [Table](/components/atoms/table) - Table primitives
+
+## Examples
+
+Example compositions demonstrating how atoms integrate into real UI patterns.
+
+- [Search Patterns](/examples/search) - Search with debouncing, filters, and selects
+- [Table Patterns](/examples/table) - Tables with pagination, filtering, and selection
+- [Form Patterns](/examples/form) - Form compositions and dynamic lists
+- [Control Patterns](/examples/control) - Debounced inputs, throttled inputs, intervals
+- [Layout Patterns](/examples/layout) - Page layouts and structure
+
+## Quick Start
+
+import { Button, Input } from '../../src/seancn/components/index.js';
+
+### Basic Usage
+
+<Button onClick={() => alert('Clicked!')}>Click Me</Button>
+
+<Input placeholder="Enter text..." />
+
+## Getting Started
+
+See the [Getting Started Guide](/getting-started) for installation and setup instructions.
+

@@ -1,0 +1,49 @@
+# Checkbox
+
+Checkbox behavior, controlled usage, and accessibility patterns.
+
+## Basic Usage
+
+import { Checkbox } from '../../../src/seancn/components/index.js';
+
+<Checkbox>Check me</Checkbox>
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `checked` | `boolean` | - | Checked state |
+| `onChange` | `(event: ChangeEvent) => void` | - | Change handler |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `children` | `React.ReactNode` | - | Label content |
+
+## Controlled Checkbox
+
+```jsx
+import { Checkbox } from '../../src/seancn/components';
+import { useControlled } from '../../src/seancn/hooks/useControlled';
+
+function ControlledCheckbox() {
+  const checked = useControlled(false);
+  return (
+    <Checkbox
+      checked={checked.value}
+      onChange={(e) => checked.setValue(e.target.checked)}
+    >
+      Accept terms
+    </Checkbox>
+  );
+}
+```
+
+## Accessibility
+
+- Properly associated with labels
+- Keyboard navigation supported
+- ARIA attributes included
+- Disabled state handled
+
+## Related Examples
+
+- [ToggleRow](/examples/control/toggle-row) - Checkbox in table row
+
