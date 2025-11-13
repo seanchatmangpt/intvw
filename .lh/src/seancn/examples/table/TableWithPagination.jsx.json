@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/examples/table/TableWithPagination.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226553,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,14 +9,13 @@\n   HorizontalContainer,\n   VerticalContainer,\n } from \"../../components\";\n import { useTabs } from \"../../hooks/useTabs\";\n-import { useControlled } from \"../../hooks/useControlled\";\n \n /**\n  * Table with paging controls.\n  * Uses: Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Button, HorizontalContainer\n- * Hooks: useTabs, useControlled\n+ * Hooks: useTabs\n  */\n export function TableWithPagination() {\n   const { active: currentPage, setActive: setCurrentPage } = useTabs(0);\n   const pageSize = 5;\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import {\n  Table,\n  TableHeader,\n  TableBody,\n  TableRow,\n  TableHead,\n  TableCell,\n  Button,\n  HorizontalContainer,\n  VerticalContainer,\n} from \"../../components\";\nimport { useTabs } from \"../../hooks/useTabs\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Table with paging controls.\n * Uses: Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Button, HorizontalContainer\n * Hooks: useTabs, useControlled\n */\nexport function TableWithPagination() {\n  const { active: currentPage, setActive: setCurrentPage } = useTabs(0);\n  const pageSize = 5;\n\n  const mockData = Array.from({ length: 23 }, (_, i) => ({\n    id: i + 1,\n    name: `Item ${i + 1}`,\n    category: `Category ${(i % 3) + 1}`,\n  }));\n\n  const totalPages = Math.ceil(mockData.length / pageSize);\n  const startIndex = currentPage * pageSize;\n  const endIndex = startIndex + pageSize;\n  const pageData = mockData.slice(startIndex, endIndex);\n\n  return (\n    <VerticalContainer>\n      <Table>\n        <TableHeader>\n          <TableRow>\n            <TableHead>ID</TableHead>\n            <TableHead>Name</TableHead>\n            <TableHead>Category</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {pageData.map((item) => (\n            <TableRow key={item.id}>\n              <TableCell>{item.id}</TableCell>\n              <TableCell>{item.name}</TableCell>\n              <TableCell>{item.category}</TableCell>\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n      <HorizontalContainer className=\"justify-between\">\n        <Button\n          disabled={currentPage === 0}\n          onClick={() => setCurrentPage(currentPage - 1)}\n        >\n          Previous\n        </Button>\n        <span className=\"text-sm\">\n          Page {currentPage + 1} of {totalPages}\n        </span>\n        <Button\n          disabled={currentPage >= totalPages - 1}\n          onClick={() => setCurrentPage(currentPage + 1)}\n        >\n          Next\n        </Button>\n      </HorizontalContainer>\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/seancn/examples/search/SearchWithRadios.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import { Input, Radio, HorizontalContainer, VerticalContainer } from \"../../components\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Search bar with radio options.\n * Uses: Input, Radio, HorizontalContainer, VerticalContainer\n * Hooks: useControlled\n */\nexport function SearchWithRadios() {\n  const search = useControlled(\"\");\n  const sortBy = useControlled(\"relevance\");\n\n  const sortOptions = [\n    { value: \"relevance\", label: \"Relevance\" },\n    { value: \"date\", label: \"Date\" },\n    { value: \"name\", label: \"Name\" },\n  ];\n\n  return (\n    <VerticalContainer>\n      <HorizontalContainer>\n        <Input\n          value={search.value}\n          onChange={search.onChange}\n          placeholder=\"Search...\"\n        />\n      </HorizontalContainer>\n      <HorizontalContainer>\n        <span className=\"text-sm\">Sort by:</span>\n        {sortOptions.map((option) => (\n          <div key={option.value} className=\"flex items-center gap-2\">\n            <Radio\n              name=\"sortBy\"\n              checked={sortBy.value === option.value}\n              onChange={() => sortBy.setValue(option.value)}\n            />\n            <span className=\"text-sm\">{option.label}</span>\n          </div>\n        ))}\n      </HorizontalContainer>\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

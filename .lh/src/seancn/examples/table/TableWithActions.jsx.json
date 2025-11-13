@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/examples/table/TableWithActions.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226552,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,27 +8,25 @@\n   Button,\n   HorizontalContainer,\n   VerticalContainer,\n } from \"../../components\";\n-import { useControlled } from \"../../hooks/useControlled\";\n \n /**\n  * Table with per-row actions.\n  * Uses: Table, Button, HorizontalContainer\n- * Hooks: useControlled\n  */\n export function TableWithActions() {\n   const mockData = [\n     { id: 1, name: \"Item 1\", status: \"active\" },\n     { id: 2, name: \"Item 2\", status: \"pending\" },\n     { id: 3, name: \"Item 3\", status: \"active\" },\n   ];\n \n-  const handleEdit = (id) => {\n+  const handleEdit = () => {\n     // Handle edit action\n   };\n \n-  const handleDelete = (id) => {\n+  const handleDelete = () => {\n     // Handle delete action\n   };\n \n   return (\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import {\n  Table,\n  TableHeader,\n  TableBody,\n  TableRow,\n  TableHead,\n  TableCell,\n  Button,\n  HorizontalContainer,\n  VerticalContainer,\n} from \"../../components\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Table with per-row actions.\n * Uses: Table, Button, HorizontalContainer\n * Hooks: useControlled\n */\nexport function TableWithActions() {\n  const mockData = [\n    { id: 1, name: \"Item 1\", status: \"active\" },\n    { id: 2, name: \"Item 2\", status: \"pending\" },\n    { id: 3, name: \"Item 3\", status: \"active\" },\n  ];\n\n  const handleEdit = (id) => {\n    // Handle edit action\n  };\n\n  const handleDelete = (id) => {\n    // Handle delete action\n  };\n\n  return (\n    <VerticalContainer>\n      <Table>\n        <TableHeader>\n          <TableRow>\n            <TableHead>ID</TableHead>\n            <TableHead>Name</TableHead>\n            <TableHead>Status</TableHead>\n            <TableHead>Actions</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {mockData.map((item) => (\n            <TableRow key={item.id}>\n              <TableCell>{item.id}</TableCell>\n              <TableCell>{item.name}</TableCell>\n              <TableCell>{item.status}</TableCell>\n              <TableCell>\n                <HorizontalContainer>\n                  <Button onClick={() => handleEdit(item.id)}>Edit</Button>\n                  <Button onClick={() => handleDelete(item.id)}>Delete</Button>\n                </HorizontalContainer>\n              </TableCell>\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

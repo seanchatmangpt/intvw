@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/examples/search/full/FullSearch.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226553,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,10 +19,10 @@\n  */\n export function FullSearch() {\n   const search = useControlled(\"\");\n   const category = useControlled(\"all\");\n-  const debouncedSearch = useDebounce(search.value, 300);\n-  const throttledSearch = useThrottle(search.value, 500);\n+  const _debouncedSearch = useDebounce(search.value, 300);\n+  const _throttledSearch = useThrottle(search.value, 500);\n \n   const { list: activeFilters, add, remove } = useList([]);\n \n   const categoryOptions = [\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import {\n  Input,\n  Select,\n  Checkbox,\n  Radio,\n  Button,\n  HorizontalContainer,\n  VerticalContainer,\n} from \"../../../components\";\nimport { useDebounce } from \"../../../hooks/useDebounce\";\nimport { useList } from \"../../../hooks/useList\";\nimport { useThrottle } from \"../../../hooks/useThrottle\";\nimport { useControlled } from \"../../../hooks/useControlled\";\n\n/**\n * Maximal search composition containing all search patterns in one reference.\n * Uses: Input, Select, Checkbox, Radio, Button, HorizontalContainer, VerticalContainer\n * Hooks: useDebounce, useList, useThrottle, useControlled\n */\nexport function FullSearch() {\n  const search = useControlled(\"\");\n  const category = useControlled(\"all\");\n  const debouncedSearch = useDebounce(search.value, 300);\n  const throttledSearch = useThrottle(search.value, 500);\n\n  const { list: activeFilters, add, remove } = useList([]);\n\n  const categoryOptions = [\n    { label: \"All Categories\", value: \"all\" },\n    { label: \"Furniture\", value: \"furniture\" },\n    { label: \"Lighting\", value: \"lighting\" },\n    { label: \"Decor\", value: \"decor\" },\n  ];\n\n  const sortOptions = [\n    { value: \"relevance\", label: \"Relevance\" },\n    { value: \"date\", label: \"Date\" },\n    { value: \"name\", label: \"Name\" },\n  ];\n\n  const filterOptions = [\n    { id: \"approved\", label: \"Approved Only\" },\n    { id: \"featured\", label: \"Featured\" },\n    { id: \"new\", label: \"New Items\" },\n  ];\n\n  const toggleFilter = (filterId) => {\n    if (activeFilters.includes(filterId)) {\n      remove(activeFilters.indexOf(filterId));\n    } else {\n      add(filterId);\n    }\n  };\n\n  return (\n    <VerticalContainer className=\"gap-6\">\n      <HorizontalContainer>\n        <Input\n          value={search.value}\n          onChange={search.onChange}\n          placeholder=\"Search...\"\n        />\n        <Select\n          options={categoryOptions}\n          value={category.value}\n          onChange={category.onChange}\n        />\n        <Button onClick={() => {}}>Search</Button>\n        <Button onClick={() => {}}>Clear</Button>\n      </HorizontalContainer>\n\n      <HorizontalContainer>\n        <span className=\"text-sm\">Sort by:</span>\n        {sortOptions.map((option) => (\n          <div key={option.value} className=\"flex items-center gap-2\">\n            <Radio\n              name=\"sortBy\"\n              checked={category.value === option.value}\n              onChange={() => category.setValue(option.value)}\n            />\n            <span className=\"text-sm\">{option.label}</span>\n          </div>\n        ))}\n      </HorizontalContainer>\n\n      <HorizontalContainer>\n        {filterOptions.map((filter) => (\n          <div key={filter.id} className=\"flex items-center gap-2\">\n            <Checkbox\n              checked={activeFilters.includes(filter.id)}\n              onChange={() => toggleFilter(filter.id)}\n            />\n            <span className=\"text-sm\">{filter.label}</span>\n          </div>\n        ))}\n      </HorizontalContainer>\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

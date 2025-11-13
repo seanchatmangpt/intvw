@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/examples/search/SearchToolbar.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226553,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,9 @@\n  */\n export function SearchToolbar() {\n   const search = useControlled(\"\");\n   const category = useControlled(\"all\");\n-  const debouncedSearch = useDebounce(search.value, 300);\n+  const _debouncedSearch = useDebounce(search.value, 300);\n \n   const categoryOptions = [\n     { label: \"All\", value: \"all\" },\n     { label: \"Furniture\", value: \"furniture\" },\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import { Input, Select, Button, HorizontalContainer } from \"../../components\";\nimport { useDebounce } from \"../../hooks/useDebounce\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Search controls + actions toolbar.\n * Uses: HorizontalContainer, Input, Select, Button\n * Hooks: useDebounce\n */\nexport function SearchToolbar() {\n  const search = useControlled(\"\");\n  const category = useControlled(\"all\");\n  const debouncedSearch = useDebounce(search.value, 300);\n\n  const categoryOptions = [\n    { label: \"All\", value: \"all\" },\n    { label: \"Furniture\", value: \"furniture\" },\n    { label: \"Lighting\", value: \"lighting\" },\n  ];\n\n  return (\n    <HorizontalContainer className=\"justify-between\">\n      <div className=\"flex items-center gap-2\">\n        <Input\n          value={search.value}\n          onChange={search.onChange}\n          placeholder=\"Search...\"\n        />\n        <Select\n          options={categoryOptions}\n          value={category.value}\n          onChange={category.onChange}\n        />\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <Button onClick={() => {}}>Clear</Button>\n        <Button onClick={() => {}}>Export</Button>\n      </div>\n    </HorizontalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/seancn/examples/search/SearchBar.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226552,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,29 @@\n+import { Input, Button, HorizontalContainer } from \"../../components\";\n+import { useDebounce } from \"../../hooks/useDebounce\";\n+import { useControlled } from \"../../hooks/useControlled\";\n+\n+/**\n+ * Basic debounced search bar.\n+ * Uses: Input, Button, HorizontalContainer\n+ * Hooks: useDebounce, useControlled\n+ */\n+export function SearchBar() {\n+  const search = useControlled(\"\");\n+  const _debouncedSearch = useDebounce(search.value, 300);\n+\n+  const handleSearch = () => {\n+    // Perform search with _debouncedSearch value\n+  };\n+\n+  return (\n+    <HorizontalContainer>\n+      <Input\n+        value={search.value}\n+        onChange={search.onChange}\n+        placeholder=\"Search...\"\n+      />\n+      <Button onClick={handleSearch}>Search</Button>\n+    </HorizontalContainer>\n+  );\n+}\n+\n"
+                },
+                {
+                    "date": 1763071236917,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -26,33 +26,4 @@\n     </HorizontalContainer>\n   );\n }\n \n-import { Input, Button, HorizontalContainer } from \"../../components\";\n-import { useDebounce } from \"../../hooks/useDebounce\";\n-import { useControlled } from \"../../hooks/useControlled\";\n-\n-/**\n- * Basic debounced search bar.\n- * Uses: Input, Button, HorizontalContainer\n- * Hooks: useDebounce, useControlled\n- */\n-export function SearchBar() {\n-  const search = useControlled(\"\");\n-  const debouncedSearch = useDebounce(search.value, 300);\n-\n-  const handleSearch = () => {\n-    // Perform search with debouncedSearch value\n-  };\n-\n-  return (\n-    <HorizontalContainer>\n-      <Input\n-        value={search.value}\n-        onChange={search.onChange}\n-        placeholder=\"Search...\"\n-      />\n-      <Button onClick={handleSearch}>Search</Button>\n-    </HorizontalContainer>\n-  );\n-}\n-\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import { Input, Button, HorizontalContainer } from \"../../components\";\nimport { useDebounce } from \"../../hooks/useDebounce\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Basic debounced search bar.\n * Uses: Input, Button, HorizontalContainer\n * Hooks: useDebounce, useControlled\n */\nexport function SearchBar() {\n  const search = useControlled(\"\");\n  const debouncedSearch = useDebounce(search.value, 300);\n\n  const handleSearch = () => {\n    // Perform search with debouncedSearch value\n  };\n\n  return (\n    <HorizontalContainer>\n      <Input\n        value={search.value}\n        onChange={search.onChange}\n        placeholder=\"Search...\"\n      />\n      <Button onClick={handleSearch}>Search</Button>\n    </HorizontalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

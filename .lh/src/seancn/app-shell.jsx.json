@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/seancn/app-shell.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1763070059660,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1763070059660,
+            "name": "Commit-0",
+            "content": "/**\n * @typedef {Object} AppShellProps\n * @property {React.ReactNode} [header]\n * @property {React.ReactNode} [children]\n */\n\n/**\n * Top-level application frame.\n * @param {AppShellProps} props\n */\nexport function AppShell(props) {\n  const { header, children } = props;\n  return (\n    <div className=\"flex flex-col w-full h-full\">\n      {header}\n      {children}\n    </div>\n  );\n}\n"
+        }
+    ]
+}

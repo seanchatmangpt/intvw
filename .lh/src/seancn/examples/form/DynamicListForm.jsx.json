@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/seancn/examples/form/DynamicListForm.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import {\n  Input,\n  Button,\n  VerticalContainer,\n  HorizontalContainer,\n} from \"../../components\";\nimport { useList } from \"../../hooks/useList\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Dynamic list builder.\n * Uses: Input, Button, VerticalContainer, HorizontalContainer\n * Hooks: useList, useControlled\n */\nexport function DynamicListForm() {\n  const newItem = useControlled(\"\");\n  const { list: items, add, remove } = useList([]);\n\n  const handleAdd = () => {\n    if (newItem.value.trim()) {\n      add(newItem.value);\n      newItem.setValue(\"\");\n    }\n  };\n\n  return (\n    <VerticalContainer>\n      <HorizontalContainer>\n        <Input\n          value={newItem.value}\n          onChange={newItem.onChange}\n          placeholder=\"Enter item\"\n        />\n        <Button onClick={handleAdd}>Add</Button>\n      </HorizontalContainer>\n      <VerticalContainer>\n        {items.map((item, index) => (\n          <HorizontalContainer key={index}>\n            <Input value={item} onChange={() => {}} disabled />\n            <Button onClick={() => remove(index)}>Remove</Button>\n          </HorizontalContainer>\n        ))}\n      </VerticalContainer>\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

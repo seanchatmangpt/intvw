@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/seancn/examples/form/FormSection.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226550,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,27 @@\n+import { PageSection, Label, Input, VerticalContainer } from \"../../components\";\n+\n+/**\n+ * Group of multiple form rows.\n+ * Uses: PageSection, Label, Input\n+ */\n+export function FormSection() {\n+  return (\n+    <PageSection>\n+      <VerticalContainer>\n+        <div className=\"flex flex-col gap-2\">\n+          <Label>First Name</Label>\n+          <Input value=\"\" onChange={() => {}} placeholder=\"First name\" />\n+        </div>\n+        <div className=\"flex flex-col gap-2\">\n+          <Label>Last Name</Label>\n+          <Input value=\"\" onChange={() => {}} placeholder=\"Last name\" />\n+        </div>\n+        <div className=\"flex flex-col gap-2\">\n+          <Label>Email</Label>\n+          <Input value=\"\" onChange={() => {}} placeholder=\"Email\" />\n+        </div>\n+      </VerticalContainer>\n+    </PageSection>\n+  );\n+}\n+\n"
+                },
+                {
+                    "date": 1763071236918,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -24,31 +24,4 @@\n     </PageSection>\n   );\n }\n \n-import { PageSection, Label, Input, VerticalContainer } from \"../../components\";\n-\n-/**\n- * Group of multiple form rows.\n- * Uses: PageSection, Label, Input\n- */\n-export function FormSection() {\n-  return (\n-    <PageSection>\n-      <VerticalContainer>\n-        <div className=\"flex flex-col gap-2\">\n-          <Label>First Name</Label>\n-          <Input value=\"\" onChange={() => {}} placeholder=\"First name\" />\n-        </div>\n-        <div className=\"flex flex-col gap-2\">\n-          <Label>Last Name</Label>\n-          <Input value=\"\" onChange={() => {}} placeholder=\"Last name\" />\n-        </div>\n-        <div className=\"flex flex-col gap-2\">\n-          <Label>Email</Label>\n-          <Input value=\"\" onChange={() => {}} placeholder=\"Email\" />\n-        </div>\n-      </VerticalContainer>\n-    </PageSection>\n-  );\n-}\n-\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import { PageSection, Label, Input, VerticalContainer } from \"../../components\";\n\n/**\n * Group of multiple form rows.\n * Uses: PageSection, Label, Input\n */\nexport function FormSection() {\n  return (\n    <PageSection>\n      <VerticalContainer>\n        <div className=\"flex flex-col gap-2\">\n          <Label>First Name</Label>\n          <Input value=\"\" onChange={() => {}} placeholder=\"First name\" />\n        </div>\n        <div className=\"flex flex-col gap-2\">\n          <Label>Last Name</Label>\n          <Input value=\"\" onChange={() => {}} placeholder=\"Last name\" />\n        </div>\n        <div className=\"flex flex-col gap-2\">\n          <Label>Email</Label>\n          <Input value=\"\" onChange={() => {}} placeholder=\"Email\" />\n        </div>\n      </VerticalContainer>\n    </PageSection>\n  );\n}\n\n"
+        }
+    ]
+}

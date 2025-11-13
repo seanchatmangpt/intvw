@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/examples/table/FilterableTable.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226553,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,15 +10,14 @@\n   HorizontalContainer,\n   VerticalContainer,\n } from \"../../components\";\n import { useDebounce } from \"../../hooks/useDebounce\";\n-import { useFetch } from \"../../hooks/useFetch\";\n import { useControlled } from \"../../hooks/useControlled\";\n \n /**\n  * Table filtered by search + selects.\n  * Uses: Input, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, VerticalContainer\n- * Hooks: useDebounce, useFetch, useControlled\n+ * Hooks: useDebounce, useControlled\n  */\n export function FilterableTable() {\n   const search = useControlled(\"\");\n   const category = useControlled(\"all\");\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import {\n  Input,\n  Select,\n  Table,\n  TableHeader,\n  TableBody,\n  TableRow,\n  TableHead,\n  TableCell,\n  HorizontalContainer,\n  VerticalContainer,\n} from \"../../components\";\nimport { useDebounce } from \"../../hooks/useDebounce\";\nimport { useFetch } from \"../../hooks/useFetch\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Table filtered by search + selects.\n * Uses: Input, Select, Table, TableHeader, TableBody, TableRow, TableHead, TableCell, VerticalContainer\n * Hooks: useDebounce, useFetch, useControlled\n */\nexport function FilterableTable() {\n  const search = useControlled(\"\");\n  const category = useControlled(\"all\");\n  const debouncedSearch = useDebounce(search.value, 300);\n\n  // Mock data - in real app, useFetch would fetch from API\n  const mockData = [\n    { id: 1, name: \"Chair\", category: \"furniture\", status: \"active\" },\n    { id: 2, name: \"Lamp\", category: \"lighting\", status: \"active\" },\n    { id: 3, name: \"Table\", category: \"furniture\", status: \"inactive\" },\n    { id: 4, name: \"Sconce\", category: \"lighting\", status: \"active\" },\n  ];\n\n  const categoryOptions = [\n    { label: \"All Categories\", value: \"all\" },\n    { label: \"Furniture\", value: \"furniture\" },\n    { label: \"Lighting\", value: \"lighting\" },\n  ];\n\n  const filteredData = mockData.filter((item) => {\n    const matchesSearch =\n      debouncedSearch === \"\" ||\n      item.name.toLowerCase().includes(debouncedSearch.toLowerCase());\n    const matchesCategory = category.value === \"all\" || item.category === category.value;\n    return matchesSearch && matchesCategory;\n  });\n\n  return (\n    <VerticalContainer>\n      <HorizontalContainer>\n        <Input\n          value={search.value}\n          onChange={search.onChange}\n          placeholder=\"Search items...\"\n        />\n        <Select\n          options={categoryOptions}\n          value={category.value}\n          onChange={category.onChange}\n        />\n      </HorizontalContainer>\n      <Table>\n        <TableHeader>\n          <TableRow>\n            <TableHead>ID</TableHead>\n            <TableHead>Name</TableHead>\n            <TableHead>Category</TableHead>\n            <TableHead>Status</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {filteredData.map((item) => (\n            <TableRow key={item.id}>\n              <TableCell>{item.id}</TableCell>\n              <TableCell>{item.name}</TableCell>\n              <TableCell>{item.category}</TableCell>\n              <TableCell>{item.status}</TableCell>\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/seancn/examples/form/SelectGroup.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import { Label, Select, VerticalContainer } from \"../../components\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Select input with label.\n * Uses: Label, Select, VerticalContainer\n */\nexport function SelectGroup() {\n  const category = useControlled(\"\");\n\n  const options = [\n    { label: \"Select category...\", value: \"\" },\n    { label: \"Furniture\", value: \"furniture\" },\n    { label: \"Lighting\", value: \"lighting\" },\n    { label: \"Decor\", value: \"decor\" },\n  ];\n\n  return (\n    <VerticalContainer>\n      <Label>Category</Label>\n      <Select\n        options={options}\n        value={category.value}\n        onChange={category.onChange}\n      />\n    </VerticalContainer>\n  );\n}\n\n"
+        }
+    ]
+}

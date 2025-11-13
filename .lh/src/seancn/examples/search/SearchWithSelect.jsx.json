@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/examples/search/SearchWithSelect.jsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763071120415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763071226552,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,9 @@\n  */\n export function SearchWithSelect() {\n   const search = useControlled(\"\");\n   const category = useControlled(\"all\");\n-  const debouncedSearch = useDebounce(search.value, 300);\n+  const _debouncedSearch = useDebounce(search.value, 300);\n \n   const categoryOptions = [\n     { label: \"All Categories\", value: \"all\" },\n     { label: \"Furniture\", value: \"furniture\" },\n@@ -19,9 +19,9 @@\n     { label: \"Decor\", value: \"decor\" },\n   ];\n \n   const handleSearch = () => {\n-    // Perform search with debouncedSearch and category.value\n+    // Perform search with _debouncedSearch and category.value\n   };\n \n   return (\n     <HorizontalContainer>\n"
+                }
+            ],
+            "date": 1763071120415,
+            "name": "Commit-0",
+            "content": "import { Input, Select, Button, HorizontalContainer } from \"../../components\";\nimport { useDebounce } from \"../../hooks/useDebounce\";\nimport { useControlled } from \"../../hooks/useControlled\";\n\n/**\n * Search bar with category select.\n * Uses: Input, Select, Button, HorizontalContainer\n * Hooks: useDebounce, useControlled\n */\nexport function SearchWithSelect() {\n  const search = useControlled(\"\");\n  const category = useControlled(\"all\");\n  const debouncedSearch = useDebounce(search.value, 300);\n\n  const categoryOptions = [\n    { label: \"All Categories\", value: \"all\" },\n    { label: \"Furniture\", value: \"furniture\" },\n    { label: \"Lighting\", value: \"lighting\" },\n    { label: \"Decor\", value: \"decor\" },\n  ];\n\n  const handleSearch = () => {\n    // Perform search with debouncedSearch and category.value\n  };\n\n  return (\n    <HorizontalContainer>\n      <Input\n        value={search.value}\n        onChange={search.onChange}\n        placeholder=\"Search...\"\n      />\n      <Select\n        options={categoryOptions}\n        value={category.value}\n        onChange={category.onChange}\n      />\n      <Button onClick={handleSearch}>Search</Button>\n    </HorizontalContainer>\n  );\n}\n\n"
+        }
+    ]
+}
