@@ -1,27 +1,23 @@
 /**
+ * @module Table
+ * @description Compound table component. Use TableHeader/TableBody/TableRow/TableHead/TableCell.
  * @typedef {Object} ChildrenProp
- * @property {React.ReactNode} [children]
- */
-
-/**
- * =========================
- * TABLE COMPOUND COMPONENTS
- * =========================
- * <Table>
- *   <TableHeader>
- *     <TableRow>
- *       <TableHead>...</TableHead>
- *     </TableRow>
- *   </TableHeader>
- *   <TableBody>
- *     <TableRow>
- *       <TableCell>...</TableCell>
- *     </TableRow>
- *   </TableBody>
- * </Table>
- */
-
-/**
+ * @property {React.ReactNode} [children] - Table content
+ * @example
+ * function DataTable({ data }) {
+ *   return (
+ *     <Table>
+ *       <TableHeader>
+ *         <TableRow><TableHead>Name</TableHead></TableRow>
+ *       </TableHeader>
+ *       <TableBody>
+ *         {data.map((user) => (
+ *           <TableRow key={user.id}><TableCell>{user.name}</TableCell></TableRow>
+ *         ))}
+ *       </TableBody>
+ *     </Table>
+ *   );
+ * }
  * @param {ChildrenProp} props
  */
 export function Table(props) {
@@ -34,6 +30,8 @@ export function Table(props) {
 }
 
 /**
+ * @module TableHeader
+ * @description Table header section. Use inside Table, contains TableRow with TableHead.
  * @param {ChildrenProp} props
  */
 export function TableHeader(props) {
@@ -42,6 +40,8 @@ export function TableHeader(props) {
 }
 
 /**
+ * @module TableBody
+ * @description Table body section. Use inside Table, contains TableRow with TableCell.
  * @param {ChildrenProp} props
  */
 export function TableBody(props) {
@@ -50,6 +50,8 @@ export function TableBody(props) {
 }
 
 /**
+ * @module TableRow
+ * @description Table row with hover state. Use in TableHeader (with TableHead) or TableBody (with TableCell).
  * @param {ChildrenProp} props
  */
 export function TableRow(props) {
@@ -62,6 +64,8 @@ export function TableRow(props) {
 }
 
 /**
+ * @module TableHead
+ * @description Table header cell with bold styling. Use in TableRow inside TableHeader.
  * @param {ChildrenProp} props
  */
 export function TableHead(props) {
@@ -74,6 +78,8 @@ export function TableHead(props) {
 }
 
 /**
+ * @module TableCell
+ * @description Table data cell. Use in TableRow inside TableBody.
  * @param {ChildrenProp} props
  */
 export function TableCell(props) {

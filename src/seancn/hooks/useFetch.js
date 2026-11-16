@@ -8,10 +8,21 @@ import { useEffect, useState, useRef } from "react";
  * @param {any[]} [deps=[]] - Dependencies that trigger refetch
  * @returns {{ data: T | null, loading: boolean, error: Error | null }}
  * @example
- * const { data, loading, error } = useFetch('/api/users');
- * if (loading) return <Spinner />;
- * if (error) return <Error />;
- * return <div>{data?.name}</div>;
+ * function UserProfile({ userId }) {
+ *   const { data, loading, error } = useFetch(
+ *     userId ? `/api/users/${userId}` : null
+ *   );
+ *   if (!userId) return <div>Select a user</div>;
+ *   if (loading) return <div>Loading...</div>;
+ *   if (error) return <div>Error: {error.message}</div>;
+ *   if (!data) return null;
+ *   return (
+ *     <div>
+ *       <h1>{data.name}</h1>
+ *       <p>{data.email}</p>
+ *     </div>
+ *   );
+ * }
  */
 export function useFetch(url, deps = []) {
   const [data, setData] = useState(/** @type {T | null} */ (null));

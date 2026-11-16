@@ -52,45 +52,39 @@ describe('FullControl', () => {
   });
 
   it('select updates value when option is selected', async () => {
-    const user = userEvent.setup();
-    const { rerender } = render(<FullControl />);
+    const user = userEvent.setup({ delay: null });
+    render(<FullControl />);
     
     const select = screen.getByRole('combobox');
-    await act(async () => {
-      await user.selectOptions(select, 'option1');
-    });
+    await user.selectOptions(select, 'option1');
     
     expect(select).toHaveValue('option1');
-  }, 10000);
+  });
 
   it('checkbox toggles when clicked', async () => {
-    const user = userEvent.setup();
-    const { rerender } = render(<FullControl />);
+    const user = userEvent.setup({ delay: null });
+    render(<FullControl />);
     
     const checkbox = screen.getByRole('checkbox');
     expect(checkbox).not.toBeChecked();
     
-    await act(async () => {
-      await user.click(checkbox);
-    });
+    await user.click(checkbox);
     expect(checkbox).toBeChecked();
-  }, 10000);
+  });
 
   it('radio group allows single selection', async () => {
-    const user = userEvent.setup();
-    const { rerender } = render(<FullControl />);
+    const user = userEvent.setup({ delay: null });
+    render(<FullControl />);
     
     const radios = screen.getAllByRole('radio');
     expect(radios[0]).toBeChecked();
     expect(radios[1]).not.toBeChecked();
     expect(radios[2]).not.toBeChecked();
     
-    await act(async () => {
-      await user.click(radios[1]);
-    });
+    await user.click(radios[1]);
     expect(radios[0]).not.toBeChecked();
     expect(radios[1]).toBeChecked();
-  }, 10000);
+  });
 
   it('interval increments count when started', async () => {
     const user = userEvent.setup({ delay: null });

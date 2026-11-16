@@ -36,8 +36,8 @@ describe('FilterableTable', () => {
   });
 
   it('filters table data when category is selected', async () => {
-    const user = userEvent.setup();
-    const { rerender } = render(<FilterableTable />);
+    const user = userEvent.setup({ delay: null });
+    render(<FilterableTable />);
     
     const select = screen.getByRole('combobox');
     await user.selectOptions(select, 'furniture');
@@ -46,7 +46,7 @@ describe('FilterableTable', () => {
       expect(screen.getByText(/chair/i)).toBeInTheDocument();
       expect(screen.getByText(/table/i)).toBeInTheDocument();
       expect(screen.queryByText(/lamp/i)).not.toBeInTheDocument();
-    }, { timeout: 3000 });
+    });
   });
 });
 

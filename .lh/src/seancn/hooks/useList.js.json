@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/seancn/hooks/useList.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1763073229942,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763073342044,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,15 +7,27 @@\n  * @param {T[]} [initial=[]] - Initial array\n  * @returns {{ list: T[], setList: (next: T[]) => void, add: (item: T) => void, remove: (index: number) => void, update: (index: number, next: T) => void }}\n  * @example\n  * function TodoList() {\n- *   const { list, add, remove } = useList([]);\n- *   return <div>\n- *     {list.map((todo, i) => (\n- *       <div key={i}>{todo.text} <button onClick={() => remove(i)}>X</button></div>\n- *     ))}\n- *     <button onClick={() => add({ text: 'New' })}>Add</button>\n- *   </div>;\n+ *   const { list, add, remove, update } = useList([]);\n+ *   const [input, setInput] = useState('');\n+ *   const handleAdd = () => {\n+ *     if (input.trim()) {\n+ *       add({ id: Date.now(), text: input, done: false });\n+ *       setInput('');\n+ *     }\n+ *   };\n+ *   return (\n+ *     <div>\n+ *       <input value={input} onChange={(e) => setInput(e.target.value)} />\n+ *       <button onClick={handleAdd}>Add</button>\n+ *       {list.map((todo, i) => (\n+ *         <div key={todo.id}>\n+ *           {todo.text} <button onClick={() => remove(i)}>Delete</button>\n+ *         </div>\n+ *       ))}\n+ *     </div>\n+ *   );\n  * }\n  */\n export function useList(initial = []) {\n   const [list, setList] = useState(initial);\n"
+                },
+                {
+                    "date": 1763073511999,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,52 @@\n+import { useState } from \"react\";\n+\n+/**\n+ * @module useList\n+ * @description List management with add/remove/update. Returns {list, setList, add, remove, update}.\n+ * @template T\n+ * @param {T[]} [initial=[]] - Initial array\n+ * @returns {{ list: T[], setList: (next: T[]) => void, add: (item: T) => void, remove: (index: number) => void, update: (index: number, next: T) => void }}\n+ * @example\n+ * function TodoList() {\n+ *   const { list, add, remove } = useList([]);\n+ *   const [input, setInput] = useState('');\n+ *   const handleAdd = () => {\n+ *     if (input.trim()) {\n+ *       add({ id: Date.now(), text: input });\n+ *       setInput('');\n+ *     }\n+ *   };\n+ *   return <div>\n+ *     <input value={input} onChange={(e) => setInput(e.target.value)} />\n+ *     <button onClick={handleAdd}>Add</button>\n+ *     {list.map((todo, i) => <div key={todo.id}>{todo.text} <button onClick={() => remove(i)}>X</button></div>)}\n+ *   </div>;\n+ * }\n+ */\n+export function useList(initial = []) {\n+  const [list, setList] = useState(initial);\n+\n+  /**\n+   * @param {T} item\n+   */\n+  const add = (item) => {\n+    setList((prev) => [...prev, item]);\n+  };\n+\n+  /**\n+   * @param {number} index\n+   */\n+  const remove = (index) => {\n+    setList((prev) => prev.filter((_, i) => i !== index));\n+  };\n+\n+  /**\n+   * @param {number} index\n+   * @param {T} next\n+   */\n+  const update = (index, next) => {\n+    setList((prev) => prev.map((item, i) => (i === index ? next : item)));\n+  };\n+\n+  return { list, setList, add, remove, update };\n+}\n"
+                }
+            ],
+            "date": 1763073229942,
+            "name": "Commit-0",
+            "content": "import { useState } from \"react\";\n\n/**\n * @module useList\n * @description List management with add/remove/update. Returns {list, setList, add, remove, update}.\n * @template T\n * @param {T[]} [initial=[]] - Initial array\n * @returns {{ list: T[], setList: (next: T[]) => void, add: (item: T) => void, remove: (index: number) => void, update: (index: number, next: T) => void }}\n * @example\n * function TodoList() {\n *   const { list, add, remove } = useList([]);\n *   return <div>\n *     {list.map((todo, i) => (\n *       <div key={i}>{todo.text} <button onClick={() => remove(i)}>X</button></div>\n *     ))}\n *     <button onClick={() => add({ text: 'New' })}>Add</button>\n *   </div>;\n * }\n */\nexport function useList(initial = []) {\n  const [list, setList] = useState(initial);\n\n  /**\n   * @param {T} item\n   */\n  const add = (item) => {\n    setList((prev) => [...prev, item]);\n  };\n\n  /**\n   * @param {number} index\n   */\n  const remove = (index) => {\n    setList((prev) => prev.filter((_, i) => i !== index));\n  };\n\n  /**\n   * @param {number} index\n   * @param {T} next\n   */\n  const update = (index, next) => {\n    setList((prev) => prev.map((item, i) => (i === index ? next : item)));\n  };\n\n  return { list, setList, add, remove, update };\n}\n"
+        }
+    ]
+}

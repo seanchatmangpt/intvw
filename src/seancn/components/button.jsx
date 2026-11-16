@@ -1,13 +1,22 @@
 /**
+ * @module Button
+ * @description Button component with hover/disabled states. Use for actions and form submissions.
  * @typedef {Object} ButtonProps
- * @property {React.ReactNode} [children]
- * @property {(event: React.MouseEvent<HTMLButtonElement>) => void} [onClick]
- * @property {boolean} [disabled]
- * @property {"button" | "submit" | "reset"} [type]
- */
-
-/**
- * Basic button.
+ * @property {React.ReactNode} [children] - Button content
+ * @property {(event: React.MouseEvent<HTMLButtonElement>) => void} [onClick] - Click handler
+ * @property {boolean} [disabled] - Disabled state
+ * @property {"button" | "submit" | "reset"} [type="button"] - Button type
+ * @example
+ * function ActionButtons() {
+ *   const handleSave = () => console.log('Saved');
+ *   return (
+ *     <div>
+ *       <Button onClick={handleSave}>Save</Button>
+ *       <Button type="submit" disabled>Submit</Button>
+ *       <Button onClick={() => console.log('Cancel')}>Cancel</Button>
+ *     </div>
+ *   );
+ * }
  * @param {ButtonProps} props
  */
 export function Button(props) {

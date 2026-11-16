@@ -1,10 +1,21 @@
 /**
+ * @module VerticalContainer
+ * @description Vertical stack layout with gap. Use for search bar + table, form sections.
  * @typedef {Object} ChildrenProp
- * @property {React.ReactNode} [children]
- */
-
-/**
- * Vertical stack for things like search bar + table.
+ * @property {React.ReactNode} [children] - Content
+ * @example
+ * function SearchPage() {
+ *   const { value, onChange } = useControlled('');
+ *   return (
+ *     <VerticalContainer>
+ *       <HorizontalContainer>
+ *         <Input value={value} onChange={onChange} placeholder="Search..." />
+ *         <Button>Search</Button>
+ *       </HorizontalContainer>
+ *       <Table>...</Table>
+ *     </VerticalContainer>
+ *   );
+ * }
  * @param {ChildrenProp} props
  */
 export function VerticalContainer(props) {

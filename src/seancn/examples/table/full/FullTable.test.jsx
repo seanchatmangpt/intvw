@@ -36,44 +36,38 @@ describe('FullTable', () => {
   });
 
   it('filters table when category is selected', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullTable />);
     
     const select = screen.getByRole('combobox');
-    await act(async () => {
-      await user.selectOptions(select, 'furniture');
-    });
+    await user.selectOptions(select, 'furniture');
     
     await waitFor(() => {
       expect(screen.getByText(/chair/i)).toBeInTheDocument();
       expect(screen.queryByText(/lamp/i)).not.toBeInTheDocument();
-    }, { timeout: 3000 });
-  }, 10000);
+    });
+  });
 
   it('toggles row selection when checkbox is clicked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullTable />);
     
     const checkboxes = screen.getAllByRole('checkbox');
     const firstRowCheckbox = checkboxes[1];
     
     expect(firstRowCheckbox).not.toBeChecked();
-    await act(async () => {
-      await user.click(firstRowCheckbox);
-    });
+    await user.click(firstRowCheckbox);
     expect(firstRowCheckbox).toBeChecked();
-  }, 10000);
+  });
 
   it('updates sort when radio is selected', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullTable />);
     
     const radios = screen.getAllByRole('radio');
-    await act(async () => {
-      await user.click(radios[1]);
-    });
+    await user.click(radios[1]);
     
     expect(radios[1]).toBeChecked();
-  }, 10000);
+  });
 });
 

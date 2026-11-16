@@ -1,11 +1,23 @@
 /**
+ * @module Header
+ * @description Top navigation bar with left/right sections. Use in AppShell header prop.
  * @typedef {Object} HeaderProps
- * @property {React.ReactNode} [left]
- * @property {React.ReactNode} [right]
- */
-
-/**
- * Top navigation bar.
+ * @property {React.ReactNode} [left] - Left section content (logo, title)
+ * @property {React.ReactNode} [right] - Right section content (actions, user menu)
+ * @example
+ * function AppHeader() {
+ *   return (
+ *     <Header
+ *       left={<h1 className="text-xl font-bold">My App</h1>}
+ *       right={
+ *         <div>
+ *           <Button>Settings</Button>
+ *           <Button>Logout</Button>
+ *         </div>
+ *       }
+ *     />
+ *   );
+ * }
  * @param {HeaderProps} props
  */
 export function Header(props) {

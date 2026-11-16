@@ -6,8 +6,20 @@ import { useState } from "react";
  * @param {string} initial - Initial value
  * @returns {{ value: string, setValue: (value: string) => void, onChange: (event: React.ChangeEvent) => void }}
  * @example
- * const { value, onChange } = useControlled('');
- * <input value={value} onChange={onChange} />
+ * function SearchInput() {
+ *   const { value, onChange, setValue } = useControlled('');
+ *   return (
+ *     <div>
+ *       <input
+ *         type="text"
+ *         value={value}
+ *         onChange={onChange}
+ *         placeholder="Search..."
+ *       />
+ *       <button onClick={() => setValue('')}>Clear</button>
+ *     </div>
+ *   );
+ * }
  */
 export function useControlled(initial) {
   const [value, setValue] = useState(initial);

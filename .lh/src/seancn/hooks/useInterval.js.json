@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/seancn/hooks/useInterval.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1763073342043,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1763073511993,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,22 +10,18 @@\n  * function LiveData() {\n  *   const [data, setData] = useState(null);\n  *   const [isPolling, setIsPolling] = useState(true);\n  *   const { start, stop } = useInterval(async () => {\n- *     const res = await fetch('/api/live-data');\n- *     setData(await res.json());\n+ *     setData(await (await fetch('/api/live-data')).json());\n  *   }, 5000);\n  *   useEffect(() => {\n- *     if (isPolling) start();\n- *     else stop();\n+ *     isPolling ? start() : stop();\n  *     return stop;\n- *   }, [isPolling, start, stop]);\n- *   return (\n- *     <div>\n- *       <button onClick={() => setIsPolling(!isPolling)}>{isPolling ? 'Stop' : 'Start'}</button>\n- *       <div>{data?.value}</div>\n- *     </div>\n- *   );\n+ *   }, [isPolling]);\n+ *   return <div>\n+ *     <button onClick={() => setIsPolling(!isPolling)}>{isPolling ? 'Stop' : 'Start'}</button>\n+ *     <div>{data?.value}</div>\n+ *   </div>;\n  * }\n  */\n export function useInterval(callback, ms) {\n   const callbackRef = useRef(callback);\n"
+                }
+            ],
+            "date": 1763073342043,
+            "name": "Commit-0",
+            "content": "import { useEffect, useRef } from \"react\";\n\n/**\n * @module useInterval\n * @description Interval with start/stop control. Auto-cleans up on unmount. Use for polling/updates.\n * @param {() => void} callback - Function to call on each interval\n * @param {number} ms - Interval duration in milliseconds\n * @returns {{ start: () => void, stop: () => void }}\n * @example\n * function LiveData() {\n *   const [data, setData] = useState(null);\n *   const [isPolling, setIsPolling] = useState(true);\n *   const { start, stop } = useInterval(async () => {\n *     const res = await fetch('/api/live-data');\n *     setData(await res.json());\n *   }, 5000);\n *   useEffect(() => {\n *     if (isPolling) start();\n *     else stop();\n *     return stop;\n *   }, [isPolling, start, stop]);\n *   return (\n *     <div>\n *       <button onClick={() => setIsPolling(!isPolling)}>{isPolling ? 'Stop' : 'Start'}</button>\n *       <div>{data?.value}</div>\n *     </div>\n *   );\n * }\n */\nexport function useInterval(callback, ms) {\n  const callbackRef = useRef(callback);\n  const intervalIdRef = useRef(/** @type {number | null} */ (null));\n\n  useEffect(() => {\n    callbackRef.current = callback;\n  }, [callback]);\n\n  const start = () => {\n    if (intervalIdRef.current != null) return;\n\n    intervalIdRef.current = window.setInterval(() => {\n      callbackRef.current();\n    }, ms);\n  };\n\n  const stop = () => {\n    if (intervalIdRef.current != null) {\n      window.clearInterval(intervalIdRef.current);\n      intervalIdRef.current = null;\n    }\n  };\n\n  useEffect(() => stop, []); // cleanup on unmount\n\n  return { start, stop };\n}\n"
+        }
+    ]
+}

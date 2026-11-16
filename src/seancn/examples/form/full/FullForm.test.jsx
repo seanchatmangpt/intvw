@@ -18,14 +18,15 @@ describe('FullForm', () => {
     expect(screen.getByText(/first name/i)).toBeInTheDocument();
     expect(screen.getByText(/last name/i)).toBeInTheDocument();
     expect(screen.getAllByText(/email/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/category/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/category/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
     expect(screen.getByText(/subscribe to newsletter/i)).toBeInTheDocument();
     expect(screen.getByText(/notification type/i)).toBeInTheDocument();
     expect(screen.getByText(/tags/i)).toBeInTheDocument();
   });
 
   it('updates input values when typing', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullForm />);
     
     const firstNameInput = screen.getByPlaceholderText(/first name/i);
@@ -35,20 +36,20 @@ describe('FullForm', () => {
   });
 
   it('updates select value when option is selected', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullForm />);
     
-    const categorySelect = screen.getAllByRole('combobox')[0];
+    const categorySelect = screen.getByRole('combobox');
     await user.selectOptions(categorySelect, 'furniture');
     
     expect(categorySelect).toHaveValue('furniture');
   });
 
   it('toggles checkbox when clicked', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullForm />);
     
-    const checkbox = screen.getByLabelText(/subscribe to newsletter/i);
+    const checkbox = screen.getByRole('checkbox');
     expect(checkbox).not.toBeChecked();
     
     await user.click(checkbox);
@@ -56,7 +57,7 @@ describe('FullForm', () => {
   });
 
   it('updates radio selection', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullForm />);
     
     const radios = screen.getAllByRole('radio');
@@ -68,7 +69,7 @@ describe('FullForm', () => {
   });
 
   it('adds and removes tags', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     render(<FullForm />);
     
     const tagInput = screen.getByPlaceholderText(/add tag/i);
